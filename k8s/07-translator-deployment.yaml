@@ -16,6 +16,13 @@ spec:
       - name: translator
         image: libretranslate/libretranslate:latest
         imagePullPolicy: Never
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "4Gi"
+            cpu: "2000m"
         env:
         - name: LT_UPDATE_MODELS
           value: "false"

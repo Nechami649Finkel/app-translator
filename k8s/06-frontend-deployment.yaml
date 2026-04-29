@@ -18,6 +18,9 @@ spec:
       - name: frontend
         image: frontend:latest
         imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+
         # imagePullPolicy: Never
         livenessProbe:
           httpGet: 
