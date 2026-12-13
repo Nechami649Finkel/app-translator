@@ -5,7 +5,9 @@ metadata:
   labels:
     app: backend
 spec:
+  {{- if not .Values.backend.autoscaling.enabled }}
   replicas: {{ .Values.backend.replicas }}
+  {{- end }}
   selector:
     matchLabels:
       app: backend
@@ -23,6 +25,8 @@ spec:
       - name: backend
         image: {{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}
         imagePullPolicy: {{ .Values.backend.image.PullPolicy }}
+        resources:
+          {{- toYaml .Values.backend.resources | nindent 10 }}
         ports:
         - containerPort: {{ .Values.backend.port }}   
         livenessProbe:

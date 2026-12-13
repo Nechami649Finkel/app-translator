@@ -3,7 +3,9 @@ kind: Deployment
 metadata:
   name: translator
 spec:
+  {{- if not .Values.translator.autoscaling.enabled }}
   replicas: {{ .Values.translator.replicas }}
+  {{- end }}
   selector:
     matchLabels:
       app: translator
